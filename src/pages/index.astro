@@ -1,0 +1,736 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+
+const phoneDisplay = '(309) 269-9819';
+const phoneTel = '3092699819';
+const address = '1202 19 1/2 Ave, Rock Island, IL 61201';
+const mapsUrl =
+  'https://www.google.com/maps/search/?api=1&query=Woodwards+painting+1202+19+1%2F2+Ave+Rock+Island+IL+61201';
+const dirsUrl =
+  'https://www.google.com/maps/dir/?api=1&destination=1202+19+1%2F2+Ave+Rock+Island+IL+61201';
+const fbUrl = 'https://www.facebook.com/woodwardspainting/';
+---
+
+<Layout>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href={`${base}#top`}>
+        <img src={`${base}favicon.svg`} width="36" height="36" alt="" />
+        <span>
+          <strong>Woodwards</strong>
+          <em>Painting</em>
+        </span>
+      </a>
+      <nav class="desk" aria-label="Primary">
+        <a href={`${base}#work`}>Work</a>
+        <a href={`${base}#services`}>Services</a>
+        <a href={`${base}#visit`}>Visit</a>
+        <a href={`${base}#contact`}>Contact</a>
+      </nav>
+      <div class="top-end">
+        <a
+          class="social"
+          href={fbUrl}
+          target="_blank"
+          rel="noopener"
+          aria-label="Woodward's painting on Facebook"
+          title="Facebook"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M14 8h3V5h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13V9c0-.6.4-1 1-1z"
+            ></path>
+          </svg>
+        </a>
+        <a class="btn btn-teal top-cta" href={`tel:${phoneTel}`}>Call</a>
+      </div>
+      <button class="burger" type="button" id="navToggle" aria-expanded="false" aria-controls="mnav">
+        <span class="sr-only">Menu</span>
+        <i></i><i></i>
+      </button>
+    </div>
+    <nav class="mnav" id="mnav" hidden>
+      <a href={`${base}#work`}>Work</a>
+      <a href={`${base}#services`}>Services</a>
+      <a href={`${base}#visit`}>Visit</a>
+      <a href={`${base}#contact`}>Contact</a>
+      <a href={fbUrl} target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+      <a class="btn btn-teal" href={`tel:${phoneTel}`}>{phoneDisplay}</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Magazine: full-bleed photo band (height-capped) + copy panel below — ≠ monogram / photo-left -->
+    <section class="hero">
+      <div class="hero-media">
+        <img
+          src={`${base}images/listing.jpg`}
+          alt="Freshly painted teal and white house exterior from the Woodwards painting Google listing"
+          width="1600"
+          height="1200"
+        />
+      </div>
+      <div class="wrap hero-panel">
+        <p class="eyebrow">Painting · Rock Island, IL</p>
+        <h1>Clean edges. Fresh color. Work that shows.</h1>
+        <p class="lede">
+          Woodwards painting is a local painting contractor at {address}. Call to talk through
+          interior or exterior projects — open 24 hours on Google.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-teal" href={`tel:${phoneTel}`}>Call {phoneDisplay}</a>
+          <a class="btn btn-line" href={`${base}#contact`}>Request a quote</a>
+          <a
+            class="btn btn-line social-btn"
+            href={fbUrl}
+            target="_blank"
+            rel="noopener"
+            aria-label="Woodward's painting on Facebook"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M14 8h3V5h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13V9c0-.6.4-1 1-1z"
+              ></path>
+            </svg>
+            Facebook
+          </a>
+        </div>
+        <p class="rating">★ 5.0 on Google · 2 reviews · 294 followers on Facebook</p>
+      </div>
+    </section>
+
+    <section class="swatch-bar" aria-hidden="true">
+      <span style="background:#2f6f6f"></span>
+      <span style="background:#5ba8a8"></span>
+      <span style="background:#e8b86d"></span>
+      <span style="background:#f7f3eb"></span>
+      <span style="background:#1c2424"></span>
+    </section>
+
+    <section class="section work" id="work">
+      <div class="wrap work-grid">
+        <div>
+          <p class="kicker">The work</p>
+          <h2>Exterior color that wakes up the block.</h2>
+        </div>
+        <p>
+          The photo above is from the business Google listing: a two-tone exterior with crisp white
+          trim and foundation. Ask about prep, color, and timeline when you call.
+        </p>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="wrap">
+        <p class="kicker">Services</p>
+        <h2>Where paint makes the difference.</h2>
+        <p class="section-sub">
+          No public price list is online. These are category-faithful starting points — confirm
+          scope and materials by phone.
+        </p>
+        <div class="chips">
+          <article>
+            <span class="dot" style="background:#2f6f6f"></span>
+            <h3>Exterior painting</h3>
+            <p>Siding, trim, and curb-appeal color that holds up outside.</p>
+          </article>
+          <article>
+            <span class="dot" style="background:#e8b86d"></span>
+            <h3>Interior painting</h3>
+            <p>Rooms, ceilings, and clean lines for everyday living spaces.</p>
+          </article>
+          <article>
+            <span class="dot" style="background:#5ba8a8"></span>
+            <h3>Prep &amp; finish</h3>
+            <p>Talk through surface prep, coats, and the finish you want to see.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section visit" id="visit">
+      <div class="wrap visit-grid">
+        <div>
+          <p class="kicker">Visit / call</p>
+          <h2>Rock Island base</h2>
+          <dl class="facts">
+            <div>
+              <dt>Address</dt>
+              <dd><a href={mapsUrl} target="_blank" rel="noopener">{address}</a></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={`tel:${phoneTel}`}>{phoneDisplay}</a></dd>
+            </div>
+            <div>
+              <dt>Hours (Google)</dt>
+              <dd>
+                Open 24 hours
+                <em>Tuesday verified on listing; call if you need a specific window</em>
+              </dd>
+            </div>
+            <div>
+              <dt>Plus code</dt>
+              <dd>FCR9+RM Rock Island, Illinois</dd>
+            </div>
+            <div>
+              <dt>Social</dt>
+              <dd>
+                <a
+                  class="fb-inline"
+                  href={fbUrl}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Woodward's painting on Facebook"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M14 8h3V5h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13V9c0-.6.4-1 1-1z"
+                    ></path>
+                  </svg>
+                  Woodward's painting · Rock Island
+                </a>
+              </dd>
+            </div>
+          </dl>
+          <div class="visit-actions">
+            <a class="btn btn-teal" href={dirsUrl} target="_blank" rel="noopener">Directions</a>
+            <a class="btn btn-line" href={mapsUrl} target="_blank" rel="noopener">Open in Maps</a>
+          </div>
+        </div>
+        <aside class="aside">
+          <p class="aside-kicker">Quad Cities</p>
+          <h3>Local painting, straightforward call.</h3>
+          <p>
+            Share a few photos of the space and the colors you’re thinking about — then set a time
+            to talk through the job.
+          </p>
+          <a href={`tel:${phoneTel}`}>Call {phoneDisplay} →</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>Let’s pick a color path.</h2>
+          <p class="lede-sm">
+            Phone is fastest. Or send a short note with interior/exterior, address, and timing.
+          </p>
+          <div class="contact-links">
+            <a class="btn btn-gold" href={`tel:${phoneTel}`}>Call {phoneDisplay}</a>
+            <a
+              class="btn btn-line"
+              href={fbUrl}
+              target="_blank"
+              rel="noopener"
+              aria-label="Message on Facebook"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M14 8h3V5h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13V9c0-.6.4-1 1-1z"
+                ></path>
+              </svg>
+              Facebook
+            </a>
+          </div>
+        </div>
+        <form class="form" id="contactForm" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="website_hp">Website</label>
+            <input type="text" id="website_hp" name="website_hp" tabindex="-1" autocomplete="off" />
+          </div>
+          <label>
+            Name
+            <input type="text" name="name" required autocomplete="name" />
+          </label>
+          <div class="two">
+            <label>
+              Email
+              <input type="email" name="email" required autocomplete="email" />
+            </label>
+            <label>
+              Phone
+              <input type="tel" name="phone" autocomplete="tel" />
+            </label>
+          </div>
+          <label>
+            Message
+            <textarea
+              name="message"
+              rows="5"
+              required
+              placeholder="Interior or exterior? Rough size? Preferred timing?"
+            ></textarea>
+          </label>
+          <button class="btn btn-teal" type="submit" id="contactSubmit">Send message</button>
+          <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div>
+        <strong>Woodwards Painting</strong>
+        <p>Painting contractor · Rock Island, Illinois</p>
+      </div>
+      <div class="foot-links">
+        <a href={`tel:${phoneTel}`}>{phoneDisplay}</a>
+        <a href={mapsUrl} target="_blank" rel="noopener">{address}</a>
+        <a
+          class="social"
+          href={fbUrl}
+          target="_blank"
+          rel="noopener"
+          aria-label="Woodward's painting on Facebook"
+          title="Facebook"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M14 8h3V5h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13V9c0-.6.4-1 1-1z"
+            ></path>
+          </svg>
+        </a>
+      </div>
+      <p class="copy">© {new Date().getFullYear()} Woodwards Painting</p>
+    </div>
+  </footer>
+
+  <div class="dock">
+    <a class="btn btn-teal" href={`tel:${phoneTel}`}>Call</a>
+    <a class="btn btn-line" href={`${base}#contact`}>Message</a>
+  </div>
+</Layout>
+
+<style>
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); border: 0;
+  }
+  .top {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(247, 243, 235, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-row {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 0.6rem;
+    min-width: 0; margin-right: auto; color: var(--ink);
+  }
+  .brand span { display: grid; line-height: 1.05; }
+  .brand strong {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+  .brand em {
+    font-style: normal;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .desk {
+    display: none;
+    gap: 1.1rem;
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .desk a:hover { color: var(--teal); }
+  .top-end {
+    display: none;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .social {
+    width: 40px; height: 40px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    display: grid; place-content: center;
+    color: var(--teal);
+    background: var(--white);
+  }
+  .social:hover { border-color: var(--teal); background: var(--teal-soft); }
+  .top-cta { padding: 0.65rem 1.05rem; }
+  .burger {
+    width: 42px; height: 42px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    display: grid; place-content: center; gap: 5px; cursor: pointer;
+  }
+  .burger i { display: block; width: 16px; height: 2px; background: var(--ink); }
+  .mnav {
+    display: grid; gap: 0.1rem; padding: 0.2rem 1rem 1rem;
+    border-top: 1px solid var(--line);
+    background: var(--sand);
+  }
+  .mnav[hidden] { display: none !important; }
+  .mnav a { padding: 0.7rem 0.2rem; font-weight: 700; color: var(--ink); }
+
+  .hero { background: var(--sand); }
+  .hero-media {
+    max-height: min(42vh, 300px);
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    max-height: min(42vh, 300px);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+  .hero-panel {
+    padding: 1.6rem 0 2.4rem;
+  }
+  .eyebrow {
+    margin: 0 0 0.55rem;
+    color: var(--teal);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.76rem;
+  }
+  .hero h1 {
+    margin: 0 0 0.8rem;
+    font-size: clamp(1.9rem, 5vw, 3.1rem);
+    max-width: 14ch;
+  }
+  .lede {
+    margin: 0 0 1.15rem;
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 36rem;
+  }
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 0.55rem;
+    margin-bottom: 0.9rem;
+  }
+  .social-btn { gap: 0.4rem; }
+  .rating {
+    margin: 0;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  .swatch-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 10px;
+  }
+  .swatch-bar span { display: block; }
+
+  .section { padding: 3.2rem 0; }
+  .kicker {
+    margin: 0 0 0.4rem;
+    color: var(--teal);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+  }
+  .section h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.65rem, 3.5vw, 2.4rem);
+  }
+  .work-grid {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .work-grid p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 34rem;
+  }
+
+  .services {
+    background: var(--white);
+    border-block: 1px solid var(--line);
+  }
+  .section-sub {
+    margin: 0 0 1.3rem;
+    color: var(--muted);
+    max-width: 36rem;
+  }
+  .chips {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .chips article {
+    padding: 1.15rem 1.15rem 1.2rem;
+    border-radius: 18px;
+    background: var(--sand);
+    border: 1px solid var(--line);
+  }
+  .dot {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border-radius: 999px;
+    margin-bottom: 0.55rem;
+    border: 2px solid rgba(0,0,0,.06);
+  }
+  .chips h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.25rem;
+  }
+  .chips p { margin: 0; color: var(--muted); }
+
+  .visit-grid, .contact-grid { display: grid; gap: 1.5rem; }
+  .facts {
+    margin: 1.1rem 0 1.2rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .facts div {
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .facts dt {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .facts dd { margin: 0; font-weight: 800; font-size: 1.02rem; }
+  .facts a:hover { color: var(--teal); }
+  .facts em {
+    display: block;
+    margin-top: 0.25rem;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .fb-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--teal);
+  }
+  .visit-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .aside {
+    background: var(--teal);
+    color: #d7ecec;
+    border-radius: 20px;
+    padding: 1.5rem;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .aside-kicker {
+    margin: 0 0 0.35rem;
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+  }
+  .aside h3 {
+    margin: 0 0 0.45rem;
+    color: #fff;
+    font-size: 1.55rem;
+  }
+  .aside p { margin: 0 0 1rem; }
+  .aside a {
+    font-weight: 800;
+    color: #fff;
+    border-bottom: 2px solid var(--gold);
+    align-self: flex-start;
+  }
+
+  .contact { background: var(--sand-2); }
+  .lede-sm {
+    margin: 0.55rem 0 1.1rem;
+    color: var(--muted);
+    max-width: 28rem;
+  }
+  .contact-links {
+    display: flex; flex-wrap: wrap; gap: 0.55rem;
+  }
+  .form {
+    display: grid;
+    gap: 0.85rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1.15rem;
+  }
+  .form label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .form input, .form textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.85rem 0.9rem;
+    background: var(--sand);
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .form input:focus, .form textarea:focus {
+    outline: 2px solid var(--teal);
+    border-color: transparent;
+    background: #fff;
+  }
+  .two { display: grid; gap: 0.85rem; }
+  .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+  .status { margin: 0; min-height: 1.25em; font-weight: 700; color: var(--muted); }
+  .status.ok { color: #2f6b3a; }
+  .status.err { color: #9b1c1c; }
+
+  .foot {
+    background: #152020;
+    color: #9aabab;
+    padding: 2rem 0 6.5rem;
+  }
+  .foot-inner { display: grid; gap: 0.85rem; }
+  .foot strong {
+    color: #fff;
+    font-family: var(--display);
+    font-size: 1.15rem;
+  }
+  .foot p { margin: 0.2rem 0 0; }
+  .foot-links {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.8rem 1.1rem; font-weight: 700;
+  }
+  .foot-links a:hover { color: var(--gold); }
+  .foot .social {
+    background: transparent;
+    border-color: #334444;
+    color: #fff;
+  }
+  .copy { font-size: 0.84rem; color: #6d8080; }
+
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+    padding: 0.65rem 0.8rem calc(0.65rem + env(safe-area-inset-bottom));
+    background: rgba(247, 243, 235, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 860px) {
+    .desk { display: flex; }
+    .top-end { display: flex; }
+    .burger { display: none; }
+    .mnav { display: none !important; }
+    .hero-media,
+    .hero-media img {
+      max-height: min(48vh, 380px);
+    }
+    .hero-panel {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      column-gap: 2.5rem;
+      row-gap: 0.4rem;
+      padding: 2.2rem 0 3rem;
+      align-items: end;
+    }
+    .eyebrow, .hero h1, .lede { grid-column: 1; }
+    .hero-actions, .rating {
+      grid-column: 2;
+      grid-row: 2 / span 2;
+      align-self: center;
+    }
+    .hero h1 { max-width: 12ch; }
+    .work-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: end;
+    }
+    .chips { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .visit-grid, .contact-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.4rem;
+      align-items: start;
+    }
+    .two { grid-template-columns: 1fr 1fr; }
+    .dock { display: none; }
+    .foot { padding-bottom: 2.3rem; }
+    .foot-inner { grid-template-columns: 1.3fr 1fr; }
+    .copy { grid-column: 1 / -1; }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('mnav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    if (open) menu?.setAttribute('hidden', '');
+    else menu?.removeAttribute('hidden');
+  });
+  menu?.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      toggle?.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('hidden', '');
+    });
+  });
+
+  const form = document.getElementById('contactForm') as HTMLFormElement | null;
+  const status = document.getElementById('formStatus');
+  const submitBtn = document.getElementById('contactSubmit') as HTMLButtonElement | null;
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form || !status || !submitBtn) return;
+    status.textContent = 'Sending…';
+    status.className = 'status';
+    submitBtn.disabled = true;
+    const fd = new FormData(form);
+    const payload = {
+      name: String(fd.get('name') || ''),
+      email: String(fd.get('email') || ''),
+      phone: String(fd.get('phone') || ''),
+      message: String(fd.get('message') || ''),
+      website_hp: String(fd.get('website_hp') || ''),
+    };
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) throw new Error(data.error || 'Something went wrong');
+      status.textContent = data.note || 'Thanks — we got your message.';
+      status.className = 'status ok';
+      form.reset();
+    } catch (err) {
+      status.textContent = err instanceof Error ? err.message : 'Could not send. Please call us.';
+      status.className = 'status err';
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
